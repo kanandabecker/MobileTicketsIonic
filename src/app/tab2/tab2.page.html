@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Painel de Chamados</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="chamarProxima()">
+        <ion-icon name="arrow-forward-circle" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Senha sendo atendida agora -->
+  <ion-card color="primary" *ngIf="senhaAtual">
+    <ion-card-header>
+      <ion-card-subtitle>Chamando agora — Guichê {{ senhaAtual.guiche }}</ion-card-subtitle>
+      <ion-card-title class="painel-numero">{{ senhaAtual.numero }}</ion-card-title>
+    </ion-card-header>
+  </ion-card>
+
+  <!-- 5 últimas senhas chamadas -->
+  <ion-list-header>
+    <ion-label>Últimas 5 senhas chamadas</ion-label>
+  </ion-list-header>
+
+  <ion-list>
+    <ion-item *ngFor="let s of ultimas5">
+      <ion-badge slot="start"
+        [color]="getBadgeColor(s.tipo)">{{ s.tipo }}</ion-badge>
+      <ion-label>
+        <h2>{{ s.numero }}</h2>
+        <p>Guichê {{ s.guiche }} · {{ s.dataAtendimento | date:'HH:mm' }}</p>
+      </ion-label>
+    </ion-item>
+    <ion-item *ngIf="ultimas5.length === 0">
+      <ion-label>Nenhuma senha chamada ainda.</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <!-- Filas aguardando -->
+  <ion-grid class="ion-margin-top">
+    <ion-row>
+      <ion-col *ngFor="let fila of filas">
+        <ion-card>
+          <ion-card-content class="ion-text-center">
+            <div class="fila-count">{{ fila.quantidade }}</div>
+            <ion-badge [color]="getBadgeColor(fila.tipo)">{{ fila.tipo }}</ion-badge>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

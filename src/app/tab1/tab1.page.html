@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Emitir Senha</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Selecione o tipo de atendimento</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+
+      <ion-button expand="block" color="danger" (click)="emitirSenha('SP')">
+        <ion-icon name="star" slot="start"></ion-icon>
+        Senha Prioritária (SP)
+      </ion-button>
+
+      <ion-button expand="block" color="primary" class="ion-margin-top" (click)="emitirSenha('SG')">
+        <ion-icon name="people" slot="start"></ion-icon>
+        Senha Geral (SG)
+      </ion-button>
+
+      <ion-button expand="block" color="success" class="ion-margin-top" (click)="emitirSenha('SE')">
+        <ion-icon name="document-text" slot="start"></ion-icon>
+        Retirada de Exames (SE)
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Modal de confirmação com número da senha -->
+  <ion-card *ngIf="ultimaSenha" class="ion-margin-top">
+    <ion-card-header>
+      <ion-card-subtitle>Sua senha foi emitida!</ion-card-subtitle>
+      <ion-card-title class="senha-numero">{{ ultimaSenha.numero }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Tipo: <strong>{{ ultimaSenha.tipo }}</strong></p>
+      <p>Emitida em: {{ ultimaSenha.dataEmissao | date:'dd/MM/yyyy HH:mm' }}</p>
+      <p>Aguarde ser chamado no painel.</p>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

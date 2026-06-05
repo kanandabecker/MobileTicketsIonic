@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Relatórios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-segment [(ngModel)]="periodo" (ionChange)="carregarRelatorio()">
+    <ion-segment-button value="diario">
+      <ion-label>Diário</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="mensal">
+      <ion-label>Mensal</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Cards de totais -->
+  <ion-grid class="ion-margin-top">
+    <ion-row>
+      <ion-col>
+        <ion-card>
+          <ion-card-content class="ion-text-center">
+            <div class="rel-num">{{ relatorio.totalEmitidas }}</div>
+            <p>Emitidas</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col>
+        <ion-card>
+          <ion-card-content class="ion-text-center">
+            <div class="rel-num">{{ relatorio.totalAtendidas }}</div>
+            <p>Atendidas</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- Por prioridade -->
+  <ion-list-header><ion-label>Por prioridade</ion-label></ion-list-header>
+  <ion-list lines="full">
+    <ion-item *ngFor="let p of relatorio.porPrioridade">
+      <ion-badge slot="start" [color]="getBadgeColor(p.tipo)">{{ p.tipo }}</ion-badge>
+      <ion-label>
+        <h2>Emitidas: {{ p.emitidas }}</h2>
+        <p>Atendidas: {{ p.atendidas }} · TM médio: {{ p.tmMedio | number:'1.1-1' }}min</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <!-- Detalhado -->
+  <ion-list-header><ion-label>Detalhamento</ion-label></ion-list-header>
+  <ion-list lines="full">
+    <ion-item *ngFor="let s of relatorio.senhas">
+      <ion-label>
+        <h2>{{ s.numero }}</h2>
+        <p>Emissão: {{ s.dataEmissao | date:'dd/MM HH:mm' }}
+          <span *ngIf="s.dataAtendimento">
+            · Atendimento: {{ s.dataAtendimento | date:'HH:mm' }} · Guichê {{ s.guiche }}
+          </span>
+          <ion-badge color="warning" *ngIf="!s.dataAtendimento">Não atendida</ion-badge>
+        </p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>
